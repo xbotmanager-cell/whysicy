@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XBOT — Pair Your WhatsApp</title>
+<meta name="description" content="Pair your WhatsApp number with XBOT in seconds.">
+<link rel="icon" href="https://xcloud.lupinverse.site/api/v1/files/file_32a5a3094af9/direct">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{font-family:"DM Sans",system-ui,-apple-system,sans-serif;scroll-behavior:smooth}
+  h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;text-wrap:balance}
+  body{min-height:100vh;background:#fff;color:#0a0a0a;overflow-x:hidden;
+    background-image:radial-gradient(ellipse 65% 45% at 20% 0%,rgba(0,0,0,.025),transparent 70%),
+    radial-gradient(ellipse 55% 40% at 85% 10%,rgba(0,0,0,.02),transparent 65%);
+    transition:background-color .2s,color .2s}
+  body.dark{background:#000;color:#fff;
+    background-image:radial-gradient(ellipse 65% 45% at 20% 0%,rgba(255,255,255,.045),transparent 70%),
+    radial-gradient(ellipse 55% 40% at 85% 10%,rgba(255,255,255,.03),transparent 65%)}
+  ::selection{background:#171717;color:#fff}
+  body.dark ::selection{background:#fff;color:#000}
+
+  header{position:sticky;top:0;z-index:40;height:64px;
+    background:rgba(255,255,255,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+    border-bottom:1px solid rgba(0,0,0,.07)}
+  body.dark header{background:rgba(0,0,0,.78);border-bottom-color:rgba(255,255,255,.09)}
+  .header-in{max-width:1280px;height:100%;margin:0 auto;padding:0 16px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px}
+  @media(min-width:640px){.header-in{padding:0 24px}}
+  @media(min-width:1024px){.header-in{padding:0 32px}}
+  .logo{display:flex;align-items:center;gap:8px;font-family:"Plus Jakarta Sans",sans-serif;
+    font-size:18px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  .logo .x{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;
+    border-radius:8px;background:#0a0a0a;color:#fff;font-size:12px;font-weight:900;overflow:hidden}
+  .logo .x img{width:100%;height:100%;object-fit:cover;display:block}
+  body.dark .logo .x{background:#fff;color:#000}
+  .header-actions{display:flex;align-items:center;gap:10px}
+  .online{display:none;align-items:center;gap:7px;font-size:12px;font-weight:500;color:#525252}
+  body.dark .online{color:#a3a3a3}
+  @media(min-width:640px){.online{display:inline-flex}}
+  .dot{width:8px;height:8px;border-radius:50%;background:#22c55e}
+
+  .btn-secondary{background:rgba(255,255,255,.65);color:#171717;border:1px solid rgba(0,0,0,.12);
+    transition:background-color .16s,border-color .16s;cursor:pointer;font-family:inherit}
+  .btn-secondary:hover{background:rgba(0,0,0,.04)}
+  body.dark .btn-secondary{background:rgba(255,255,255,.04);color:#f5f5f5;border-color:rgba(255,255,255,.14)}
+  body.dark .btn-secondary:hover{background:rgba(255,255,255,.09)}
+  .theme-btn{display:flex;height:36px;align-items:center;gap:6px;border-radius:12px;
+    padding:0 10px;font-size:12px;font-weight:500}
+  .theme-btn svg{width:14px;height:14px}
+  @media(max-width:639px){.theme-btn span{display:none}}
+
+  main{max-width:448px;margin:0 auto;padding:48px 16px 64px}
+  .glass{background:rgba(255,255,255,.78);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+    border:1px solid rgba(0,0,0,.08);box-shadow:0 8px 30px rgba(0,0,0,.035)}
+  body.dark .glass{background:rgba(15,15,17,.74);border-color:rgba(255,255,255,.10);
+    box-shadow:0 12px 36px rgba(0,0,0,.55)}
+  .card{border-radius:24px;padding:32px;text-align:center}
+  .card .icon{margin:0 auto 20px;display:inline-flex;width:44px;height:44px;align-items:center;
+    justify-content:center;border-radius:16px;background:#0a0a0a;color:#fff;
+    font-family:"Plus Jakarta Sans",sans-serif;font-size:18px;font-weight:900}
+  body.dark .card .icon{background:#fff;color:#000}
+  .card h1{font-size:24px;font-weight:800;letter-spacing:-.02em}
+  .card .sub{margin-top:8px;font-size:12px;line-height:1.625;color:#525252}
+  body.dark .card .sub{color:#a3a3a3}
+
+  label{display:block;margin:28px 0 8px;text-align:left;font-size:12px;font-weight:600;color:#525252}
+  body.dark label{color:#a3a3a3}
+  .input{width:100%;background:rgba(255,255,255,.9);border:1px solid rgba(0,0,0,.13);color:#0a0a0a;
+    border-radius:12px;padding:12px 16px;font-size:16px;font-family:"JetBrains Mono",monospace;
+    transition:border-color .15s,box-shadow .15s}
+  .input:focus{outline:none;border-color:#0a0a0a;box-shadow:0 0 0 3px rgba(0,0,0,.06)}
+  .input::placeholder{color:#a3a3a3}
+  body.dark .input{background:rgba(24,24,27,.85);border-color:rgba(255,255,255,.14);color:#fff}
+  body.dark .input:focus{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.09)}
+  .hint{margin-top:8px;text-align:left;font-size:11px;color:#737373}
+  body.dark .hint{color:#a3a3a3}
+
+  .btn-primary{background:#0a0a0a;color:#fff;transition:background-color .16s,transform .16s,opacity .16s;
+    border:0;cursor:pointer;font-family:inherit}
+  .btn-primary:hover{background:#262626}
+  body.dark .btn-primary{background:#fff;color:#000}
+  body.dark .btn-primary:hover{background:#e5e5e5}
+  .pair-btn{margin-top:20px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border-radius:12px;padding:12px 20px;font-size:14px;font-weight:600}
+  .pair-btn svg{width:16px;height:16px}
+  .pair-btn:disabled{opacity:.6;cursor:wait}
+
+  .error{display:none;margin-top:16px;text-align:left;font-size:12px;line-height:1.625;
+    border:1px solid rgba(0,0,0,.12);border-radius:12px;padding:12px 14px;color:#171717;background:rgba(0,0,0,.03)}
+  body.dark .error{border-color:rgba(255,255,255,.14);color:#f5f5f5;background:rgba(255,255,255,.04)}
+
+  .codebox{display:none;margin-top:24px;padding-top:20px;border-top:1px solid rgba(0,0,0,.07)}
+  body.dark .codebox{border-top-color:rgba(255,255,255,.09)}
+  .codebox .lbl{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:#737373}
+  body.dark .codebox .lbl{color:#a3a3a3}
+  .code{margin:12px 0 4px;font-family:"JetBrains Mono",monospace;font-size:40px;font-weight:600;letter-spacing:6px}
+  @media(max-width:420px){.code{font-size:33px;letter-spacing:4px}.card{padding:24px}}
+  .timer{font-size:12px;color:#737373}
+  body.dark .timer{color:#a3a3a3}
+  .copy-btn{margin-top:16px;display:inline-flex;align-items:center;gap:8px;border-radius:12px;
+    padding:10px 20px;font-size:13px;font-weight:600}
+  .copy-btn svg{width:14px;height:14px}
+
+  .connected{display:none;margin-top:24px;padding-top:20px;border-top:1px solid rgba(0,0,0,.07)}
+  body.dark .connected{border-top-color:rgba(255,255,255,.09)}
+  .connected .big{font-family:"Plus Jakarta Sans",sans-serif;font-size:18px;font-weight:800}
+  .connected p{margin-top:6px;font-size:12px;line-height:1.625;color:#525252}
+  body.dark .connected p{color:#a3a3a3}
+
+  .secure{margin-top:24px;padding-top:20px;border-top:1px solid rgba(0,0,0,.07);
+    display:flex;align-items:center;justify-content:center;gap:8px;font-size:11px;color:#737373}
+  body.dark .secure{border-top-color:rgba(255,255,255,.09);color:#a3a3a3}
+  .secure svg{width:14px;height:14px;flex:none}
+
+  .steps{margin-top:24px;display:grid;gap:12px}
+  .step{display:flex;gap:14px;align-items:flex-start;border-radius:16px;padding:16px 18px;text-align:left}
+  .step .num{flex:none;display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;
+    border-radius:8px;background:#0a0a0a;color:#fff;font-size:11px;font-weight:900}
+  body.dark .step .num{background:#fff;color:#000}
+  .step p{font-size:13px;line-height:1.625;color:#525252;padding-top:2px}
+  body.dark .step p{color:#a3a3a3}
+  .step b{color:#0a0a0a;font-weight:600}
+  body.dark .step b{color:#fff}
+
+  footer{padding:0 16px 40px;text-align:center;font-size:11px;color:#737373}
+  body.dark footer{color:#a3a3a3}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-in">
+    <div class="logo"><span class="x"><img src="https://xcloud.lupinverse.site/api/v1/files/file_32a5a3094af9/direct" alt="XBOT"></span><span>XBOT</span></div>
+    <div class="header-actions">
+      <span class="online"><span class="dot"></span><span id="svc">Online</span></span>
+      <button type="button" class="btn-secondary theme-btn" id="themeBtn" aria-label="Switch theme">
+        <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <span id="themeLabel">Black</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="glass card">
+    <div class="icon">X</div>
+    <h1>Pair your WhatsApp</h1>
+    <p class="sub">Enter your WhatsApp number, get a pairing code, and link XBOT to your account in seconds. No QR scan needed.</p>
+
+    <label for="number">WhatsApp number (with country code)</label>
+    <input class="input" id="number" type="tel" inputmode="tel" autocomplete="tel"
+           placeholder="255712345678" maxlength="15">
+    <p class="hint">Example: 255712345678 — country code first, no + or spaces.</p>
+
+    <button type="button" class="btn-primary pair-btn" id="pairBtn">
+      <span id="pairLabel">Get Pairing Code</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+    </button>
+
+    <div class="error" id="error"></div>
+
+    <div class="codebox" id="codebox">
+      <div class="lbl">Your pairing code</div>
+      <div class="code" id="code">---- ----</div>
+      <div class="timer" id="timer"></div>
+      <button type="button" class="btn-secondary copy-btn" id="copyBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        <span id="copyLabel">Copy Code</span>
+      </button>
+    </div>
+
+    <div class="connected" id="connected">
+      <div class="big">Connected ✓</div>
+      <p>XBOT is now linked to your WhatsApp. Send <b>.menu</b> to yourself on WhatsApp to start.</p>
+    </div>
+
+    <div class="secure">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+      <span>Your session stays private and encrypted</span>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="glass step"><span class="num">1</span><p>Enter your number above and tap <b>Get Pairing Code</b>.</p></div>
+    <div class="glass step"><span class="num">2</span><p>Open WhatsApp → <b>Settings → Linked Devices → Link a Device</b>.</p></div>
+    <div class="glass step"><span class="num">3</span><p>Tap <b>Link with phone number instead</b> and enter the code.</p></div>
+    <div class="glass step"><span class="num">4</span><p>Done — XBOT is live on your number.</p></div>
+  </div>
+</main>
+
+<footer>XBOT</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+let pollTimer = null, countdown = null;
+
+// Theme: light (white) default, black mode toggle — same as reference style.
+function setTheme(dark){
+  document.body.classList.toggle('dark', dark);
+  $('themeLabel').textContent = dark ? 'Light' : 'Black';
+  try{ localStorage.setItem('xbot_theme', dark ? 'dark' : 'light'); }catch(e){}
+}
+try{ setTheme(localStorage.getItem('xbot_theme') === 'dark'); }catch(e){}
+$('themeBtn').addEventListener('click', () =>
+  setTheme(!document.body.classList.contains('dark')));
+
+function showError(msg){ const e=$('error'); e.textContent=msg; e.style.display='block'; }
+function hideError(){ $('error').style.display='none'; }
+
+async function pair(){
+  hideError();
+  const number = $('number').value.replace(/[^0-9]/g,'');
+  if(number.length < 10 || number.length > 15){
+    showError('Enter a valid number with country code, e.g. 255712345678.');
+    return;
+  }
+  const btn = $('pairBtn');
+  btn.disabled = true; $('pairLabel').textContent = 'Generating…';
+  $('codebox').style.display = 'none';
+  $('connected').style.display = 'none';
+  try{
+    const res = await fetch('/api/pair', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ number })
+    });
+    const data = await res.json().catch(()=>({}));
+    if(!res.ok || !data.code) throw new Error(data.error || 'Could not generate a code. Try again.');
+    const code = data.code;
+    $('code').textContent = code.length===8 ? code.slice(0,4)+' '+code.slice(4) : code;
+    $('codebox').style.display = 'block';
+    startCountdown(180);
+    startPolling(number);
+  }catch(err){
+    showError(err.message);
+  }finally{
+    btn.disabled = false; $('pairLabel').textContent = 'Get Pairing Code';
+  }
+}
+
+function startCountdown(sec){
+  clearInterval(countdown);
+  const tick = () => {
+    if(sec <= 0){ $('timer').textContent = 'Code expired — generate a new one.'; clearInterval(countdown); return; }
+    const m = Math.floor(sec/60), s = String(sec%60).padStart(2,'0');
+    $('timer').textContent = 'Enter it in WhatsApp within ' + m + ':' + s;
+    sec--;
+  };
+  tick(); countdown = setInterval(tick, 1000);
+}
+
+function startPolling(number){
+  clearInterval(pollTimer);
+  pollTimer = setInterval(async () => {
+    try{
+      const res = await fetch('/api/status/' + number);
+      const data = await res.json();
+      if(data.status === 'connected'){
+        clearInterval(pollTimer); clearInterval(countdown);
+        $('codebox').style.display = 'none';
+        $('connected').style.display = 'block';
+      }
+    }catch(e){ /* keep polling */ }
+  }, 3000);
+  setTimeout(()=>clearInterval(pollTimer), 5*60*1000);
+}
+
+$('pairBtn').addEventListener('click', pair);
+$('number').addEventListener('keydown', e => { if(e.key==='Enter') pair(); });
+$('copyBtn').addEventListener('click', async () => {
+  const code = $('code').textContent.replace(/\s/g,'');
+  try{ await navigator.clipboard.writeText(code); $('copyLabel').textContent='Copied ✓'; }
+  catch(e){ $('copyLabel').textContent = code; }
+  setTimeout(()=>$('copyLabel').textContent='Copy Code', 2000);
+});
+
+fetch('/api/health').then(r=>r.json()).then(d=>{
+  if(d && d.ok) $('svc').textContent = 'Online';
+}).catch(()=>{ $('svc').textContent = 'Offline'; });
+</script>
+</body>
+</html>

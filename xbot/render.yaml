@@ -1,0 +1,47 @@
+services:
+  - type: worker
+    name: xbot
+    runtime: node
+    buildCommand: npm install
+    startCommand: sh -c "node src/downloadListener.js & node index.js"
+    envVars:
+      - key: XCLOUD_API_KEY
+        sync: false
+      - key: XCLOUD_BASE_URL
+        value: https://xcloud.lupinverse.site
+      - key: XBOT_SESSION_SECRET
+        sync: false
+      - key: XBOT_SESSION_SYNC_MINUTES
+        value: "10"
+      - key: GATE_URL
+        sync: false
+      - key: XBOT_GATE_CHECK_HOURS
+        value: "6"
+      - key: BOT_NUMBER
+        sync: false
+      - key: OWNER_NUMBER
+        sync: false
+      - key: XCLOUD_PROJECT_ID
+        value: prj_myas4iqm_x3wjta6z
+      - key: XBOT_LISTENER
+        value: "1"
+      - key: XBOT_WATCH_DIRS
+        sync: false
+  - type: web
+    name: xbot-pairing
+    runtime: node
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: XCLOUD_API_KEY
+        sync: false
+      - key: XCLOUD_BASE_URL
+        value: https://xcloud.lupinverse.site
+      - key: XCLOUD_PROJECT_ID
+        value: prj_myas4iqm_x3wjta6z
+      - key: XBOT_SESSION_SECRET
+        sync: false
+      - key: XBOT_PAIRING_MODE
+        value: auto
+      - key: XBOT_LISTENER
+        value: "0"
