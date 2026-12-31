@@ -3,7 +3,7 @@ services:
     name: xbot
     runtime: node
     buildCommand: npm install
-    startCommand: sh -c "node src/downloadListener.js & node index.js"
+    startCommand: sh -c "node xbot/src/downloadListener.js & node xbot/start-bot.js"
     envVars:
       - key: XCLOUD_API_KEY
         sync: false
@@ -19,6 +19,8 @@ services:
         value: "6"
       - key: BOT_NUMBER
         sync: false
+      - key: BOT_LANGUAGE
+        value: "1"
       - key: OWNER_NUMBER
         sync: false
       - key: XCLOUD_PROJECT_ID
@@ -31,7 +33,7 @@ services:
     name: xbot-pairing
     runtime: node
     buildCommand: npm install
-    startCommand: node server.js
+    startCommand: node xbot/server.js
     envVars:
       - key: XCLOUD_API_KEY
         sync: false

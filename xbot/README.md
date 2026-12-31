@@ -24,9 +24,10 @@ src/sessionSync.js: encrypt session folder -> upload xbot-sessions-<time>.json.e
 
 ## Render (Background Worker)
 Build: npm install
-Start: node index.js
+Start: node xbot/start-bot.js (answers first-run language/number prompts from BOT_LANGUAGE=1 English + BOT_NUMBER env; Render has no terminal)
+One service (pairing + bot): node xbot/server.js & node xbot/start-bot.js
 Env names only (set values in Render, never commit):
-XCLOUD_API_KEY, XCLOUD_BASE_URL, XCLOUD_PROJECT_ID=prj_myas4iqm_x3wjta6z (Project BOT), XBOT_SESSION_SECRET, XBOT_SESSION_SYNC_MINUTES, GATE_URL, XBOT_GATE_CHECK_HOURS, BOT_NUMBER, OWNER_NUMBER
+XCLOUD_API_KEY, XCLOUD_BASE_URL, XCLOUD_PROJECT_ID=prj_myas4iqm_x3wjta6z (Project BOT), XBOT_SESSION_SECRET, XBOT_SESSION_SYNC_MINUTES, GATE_URL, XBOT_GATE_CHECK_HOURS, BOT_NUMBER, BOT_LANGUAGE=1, OWNER_NUMBER
 
 ## Pairing website (2026-12-31)
 - Page: public/index.html (clean modern dark neon, lupinverse family style;
@@ -40,7 +41,7 @@ XCLOUD_API_KEY, XCLOUD_BASE_URL, XCLOUD_PROJECT_ID=prj_myas4iqm_x3wjta6z (Projec
   on connect sessions sync encrypted to Xcloud via src/sessionSync.js).
   STUB: if Baileys missing, /api/pair returns 503 (no fake code).
   DEMO: XBOT_PAIRING_MODE=demo returns demo code XBOT2027 (UI preview only).
-- Render: Web Service xbot-pairing, Build npm install, Start node server.js.
+- Render: Web Service xbot-pairing, Build npm install, Start node xbot/server.js.
   Env: XCLOUD_API_KEY, XCLOUD_BASE_URL, XCLOUD_PROJECT_ID,
   XBOT_SESSION_SECRET, XBOT_PAIRING_MODE=auto. Suggested domain:
   pair.lupinverse.site or xbot.lupinverse.site (CNAME to Render).
